@@ -1,0 +1,4 @@
+.button-spacing {
+  margin-right: 10px; /* Adds space to the right of each button */
+  /* For the last button, you might want to remove the margin-right if not desired */
+}
