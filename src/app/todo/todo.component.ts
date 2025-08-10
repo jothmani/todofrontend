@@ -42,9 +42,6 @@ constructor(
     }
   }
 
-
-    
-
 /*  this.service.deleteTodoById("jothmani",todo_id).subscribe(
       response => {
         this.message = `Delete Todo with Id ${todo_id} is successfully done!`
@@ -53,9 +50,24 @@ constructor(
       }
     ) */
 
-  
-
   saveTodo(){
+    if(this.todo.id==-1){
+      // create Todo
+      this.service.createTodo('jothmani', this.todo).subscribe(
+        data => {
+          console.log(data)
+          this.router.navigate(['/todos']);
+        }
+      )
+    }else{
+      this.service.updateTodo('jothmani', this.id, this.todo).subscribe(
+        data => {
+          console.log(data)
+          this.router.navigate(['/todos']);
+        }
+      )
+    }
 
+    
   }
 }

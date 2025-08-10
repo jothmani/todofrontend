@@ -61,7 +61,9 @@ ngOnInit(): void {
   }
 
 
-
+  addTodo(){
+    this.router.navigate(['todos',-1]);
+  }
 
   deleteTodo(todo_id:number){
     this.service.deleteTodoById("jothmani",todo_id).subscribe(
@@ -76,7 +78,7 @@ ngOnInit(): void {
 
   editTodo(todo_id:number){
     console.log("Show Edit");
-    this.router.navigate(['todos',todo_id])
+    this.router.navigate(['todos',todo_id]);
   }
 
 }

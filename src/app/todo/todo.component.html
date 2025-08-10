@@ -1,6 +1,8 @@
 <h1>TODO</h1>
 <div class="container">
-
+<div class="alert alert-warning" *ngIf="todoForm.dirty && todoForm.invalid">Pls. enter valid data!</div>
+<div class="alert alert-warning" *ngIf="todoForm.dirty && description.invalid">Enter valid description at least 5 characters!</div>
+<div class="alert alert-warning" *ngIf="todoForm.dirty && targetDate.invalid">Pls. enter valid Target date!</div>
     <form (ngSubmit)="!todoForm.invalid && saveTodo()" #todoForm="ngForm">
 
     <fieldset class="form-group">
@@ -21,6 +23,6 @@
 
 
 
-    <button class="btn btn-success" (click)="saveTodo()">Save</button>
+    <button type="submit" class="btn btn-success">Save</button>
    </form>
 </div>
