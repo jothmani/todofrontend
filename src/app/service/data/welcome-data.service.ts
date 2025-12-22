@@ -1,6 +1,6 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-
+import { API_URL } from './../../app.constants';
 
 export class HelloWorldBean{
   constructor(public message:string){
@@ -18,16 +18,22 @@ export class WelcomeDataService {
   ) { }
 
   executeHellowWorldBeanService(){
-    console.log("### Service == Get welcome message 1");
     return this.http.get<HelloWorldBean>("http://localhost:8080/api/hello-world-bean");
-    console.log("### Service == Get welcome message 2");
-    //console.log("Hello World Bean Service");
   }
 
-    executeHellowWorldBeanServiceWithPathVariable(name:string){
-    console.log("### Service == Get welcome message 1");
-    return this.http.get<HelloWorldBean>(`http://localhost:8080/api/hello-world-bean/path-variable/${name}`);
-    console.log("### Service == Get welcome message 2");
-    //console.log("Hello World Bean Service");
+  executeHellowWorldBeanServiceWithPathVariable(name:string){
+    let basicAuthHeaderString = this.createBasicAuthenticationHttpHeader();
+    let headers = new HttpHeaders({
+      Authorization: basicAuthHeaderString
+    }
+    )
+    return this.http.get<HelloWorldBean>(`${API_URL}/api/hello-world-bean/path-variable/${name}`,{headers:headers}); 
+  }
+
+  createBasicAuthenticationHttpHeader(){
+    let username = 'jothmani'
+    let password = 'passothmani1'
+    let basicAuthHeaderString = 'Basic' + window.btoa(username + ':' + password);
+    return basicAuthHeaderString;
   }
 }

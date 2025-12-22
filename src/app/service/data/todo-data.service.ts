@@ -1,7 +1,11 @@
 import { API_URL } from './../../app.constants';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { map } from 'rxjs';
 import { Todo } from 'src/app/list-todos/list-todos.component';
+
+export const TOKEN = 'token'
+export const AUTHENTICATED_USER = 'authenticatedUser'
 
 @Injectable({
   providedIn: 'root'
@@ -13,34 +17,25 @@ export class TodoDataService {
   ) { }
   
   retrieveTodo(username: string, id: number) {
-    return this.http.get<Todo>(`${API_URL}/users/${username}/todos/${id}`);
+    return this.http.get<Todo>(`${API_URL}/api/users/${username}/todos/${id}`);
   }
 
-  retrieveAllTodos(username:string){
-    console.log("### Service == Get welcome message 1");
-    return this.http.get<Todo[]>(`http://localhost:8080/users/${username}/todos`);
-    console.log("### Service == Get welcome message 2");
-    //console.log("Hello World Bean Service");
+  retrieveAllTodos(username: string) {
+    return this.http.get<Todo[]>(`${API_URL}/api/users/${username}/todos`);
   }
 
   deleteTodoById(username:string, todo_id:number){
-    console.log("### Service == Get welcome message 1");
-    return this.http.delete(`http://localhost:8080/users/${username}/todos/${todo_id}`);
-    console.log("### Service == Get welcome message 2");
+    return this.http.delete(`${API_URL}/api/users/${username}/todos/${todo_id}`);
   }
  
   createTodo(username:string,todo:Todo){
-    return this.http.post(`http://localhost:8080/users/${username}/todos`,todo);
+    return this.http.post(`${API_URL}/api/users/${username}/todos`,todo);
   }
 
   updateTodo(username:string,todo_id:number,todo:Todo){
-    return this.http.put(`http://localhost:8080/users/${username}/todos/${todo_id}`,todo);
+    return this.http.put(`${API_URL}/api/users/${username}/todos/${todo_id}`,todo);
   }
 
-  /* updateTodo(username:string,todo_id:number,todo:Todo){
-    return this.http.put(`http://localhost:8080/users/${username}/todos/${todo_id}`,todo);
-  } */
-    
 }
 
 

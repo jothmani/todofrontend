@@ -11,8 +11,9 @@ import { ErrorComponent } from './error/error.component';
 import { ListTodosComponent } from './list-todos/list-todos.component';
 import { MenuComponent } from './menu/menu.component';
 import { LogoutComponent } from './logout/logout.component';
-import { HttpClientModule } from "@angular/common/http";
+import { HTTP_INTERCEPTORS, HttpClientModule } from "@angular/common/http";
 import { FormsModule } from '@angular/forms';
+import { HttpIntercepterBasicAuthService } from "./service/http/http-intercepter-basic-auth.service";
 
 //const routes: Routes = [];
 
@@ -36,7 +37,9 @@ import { FormsModule } from '@angular/forms';
       AppRoutingModule,
       HttpClientModule
     ],
-    providers: [],
+    providers: [
+      {provide: HTTP_INTERCEPTORS, useClass: HttpIntercepterBasicAuthService, multi:true}
+    ],
     bootstrap: [AppComponent]
 })
 

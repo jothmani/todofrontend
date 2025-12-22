@@ -14,41 +14,22 @@ export class Todo {
 })
 export class ListTodosComponent implements OnInit{
 
-/*
-  todos = [
-    new Todo(1,'Learn to dance',false, new Date()),
-    new Todo(2,'Image changing',false, new Date()),
-    new Todo(3,'Become an expert in angular',false, new Date()),
-    new Todo(4,'orn to succeed',false, new Date())
-  ]
-    */
-   todos: Todo[] = [];
-   message:string = '';
-
+  todos: Todo[] = [];
+  message:string = '';
 
   constructor(
-    //private route:ActivatedRoute,
     private router:Router,
     private service:TodoDataService ) {}
 
 
 ngOnInit(): void {
-   /*  this.service.retrieveAllTodos("jothmart").subscribe(
-      response => {
-          this.todos = response.map(item => ({
-          id: item.id,
-          description: item.description,
-          done: item.done,
-          targetDate: item.targetDate
-        }));
-      }
-    ); */
     this.retrieveTodos();
   }
 
 
   retrieveTodos(){
-    this.service.retrieveAllTodos("jothmart").subscribe(
+    console.log(" ==> 1 Jed I am showing the response in list-todos.component retrieveTodos() ")
+    this.service.retrieveAllTodos("jothmani").subscribe(
       response => {
           this.todos = response.map(item => ({
           id: item.id,
@@ -56,21 +37,24 @@ ngOnInit(): void {
           done: item.done,
           targetDate: item.targetDate
         }));
+        console.log(" ==> 2 Jed I am showing the response in list-todos.component retrieveTodos() ")
       }
     );
   }
 
 
   addTodo(){
+    console.log("00 ==> Jed I am insidde add to do ")
     this.router.navigate(['todos',-1]);
   }
 
   deleteTodo(todo_id:number){
     this.service.deleteTodoById("jothmani",todo_id).subscribe(
       response => {
-        this.message = `Delete Todo with Id ${todo_id} is successfully done!`
+        this.message = `Delete Todo with Id ${todo_id} is successfully done!`;
+        console.log("00 ==> Jed I am showing the response in list-todos.component deleteTodo() = ")
         this.retrieveTodos();
-        console.log(response)
+        console.log("11 ==> Jed I am showing the response in list-todos.component deleteTodo() = "+response)
       }
     )
     console.log("delete Todo")

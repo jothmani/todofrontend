@@ -9,7 +9,7 @@ import {LogoutComponent} from "./logout/logout.component";
 import {authGuard} from "./service/auth.guard";
 import { TodoComponent } from './todo/todo.component';
 
-const routes: Routes = [
+export const routes: Routes = [
   { path: '', component: LoginComponent },
   { path: 'login', component: LoginComponent },
   { path: 'welcome/:name', component: WelcomeComponent, canActivate:[authGuard] },

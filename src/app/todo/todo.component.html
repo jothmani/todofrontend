@@ -12,7 +12,6 @@
                 name="description" required="required" minlength="5">
     </fieldset>
 
-
     <fieldset class="form-group">
             <label>Target Date</label>
             <input type="date" #targetDate="ngModel"
@@ -20,8 +19,6 @@
             (ngModelChange)="todo.targetDate = $event"
             class="form-control" name="targetDate" required="required" >
     </fieldset>
-
-
 
     <button type="submit" class="btn btn-success">Save</button>
    </form>
